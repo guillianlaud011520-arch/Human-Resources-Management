@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRMS - Human Resource Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ===== AUTH VIEW ===== -->
+    <div id="authView" class="auth-view">
+        <div class="auth-card">
+            <div class="auth-logo">
+                <div class="logo-icon">HR</div>
+                <h1>HRMS</h1>
+                <p>Human Resource Management System</p>
+            </div>
+
+            <!-- Login Form -->
+            <div id="loginForm" class="auth-form">
+                <h2>Welcome back</h2>
+                <p class="auth-subtitle">Sign in to your account</p>
+                <form id="loginFormElement">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                    </div>
+                    <div class="form-row">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="rememberMe"> Remember me
+                        </label>
+                        <a href="#" class="forgot-link">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="btn-primary">Sign In</button>
+                </form>
+                <div class="auth-switch">
+                    Don't have an account? <a href="#" id="showRegister">Create one</a>
+                </div>
+                <div class="demo-hint">Demo: Use any email & password (min 6 chars)</div>
+            </div>
+
+            <!-- Register Form -->
+            <div id="registerForm" class="auth-form hidden">
+                <h2>Create account</h2>
+                <p class="auth-subtitle">Join HRMS today</p>
+                <form id="registerFormElement">
+                    <div class="form-group">
+                        <label for="regName">Full Name</label>
+                        <input type="text" id="regName" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail">Email</label>
+                        <input type="email" id="regEmail" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <input type="password" id="regPassword" placeholder="Min 6 characters" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label for="regConfirm">Confirm Password</label>
+                        <input type="password" id="regConfirm" placeholder="Re-enter password" required minlength="6">
+                    </div>
+                    <button type="submit" class="btn-primary">Create Account</button>
+                </form>
+                <div class="auth-switch">
+                    Already have an account? <a href="#" id="showLogin">Sign in</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== DASHBOARD VIEW ===== -->
+    <div id="dashboardView" class="dashboard hidden">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon">HR</div>
+                <span>HRMS</span>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-page="overview">
+                    <span class="nav-icon">📊</span> Overview
+                </button>
+                <button class="nav-item" data-page="employees">
+                    <span class="nav-icon">👥</span> Employees
+                </button>
+                <button class="nav-item" data-page="attendance">
+                    <span class="nav-icon">🕐</span> Attendance
+                </button>
+                <button class="nav-item" data-page="leave">
+                    <span class="nav-icon">🏖️</span> Leave Requests
+                </button>
+                <button class="nav-item" data-page="payroll">
+                    <span class="nav-icon">💰</span> Payroll
+                </button>
+                <button class="nav-item" data-page="profile">
+                    <span class="nav-icon">👤</span> My Profile
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-chip">
+                    <div class="user-avatar" id="userAvatar">J</div>
+                    <div>
+                        <div class="user-name" id="userName">John Doe</div>
+                        <div class="user-email" id="userEmail">john@example.com</div>
+                    </div>
+                </div>
+                <button class="btn-logout" id="logoutBtn">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="topbar">
+                <button class="hamburger" id="hamburgerBtn">☰</button>
+                <div class="topbar-title">
+                    <h2 id="pageTitle">Overview</h2>
+                    <p id="pageSubtitle">Welcome back, John!</p>
+                </div>
+                <div class="topbar-actions">
+                    <button class="icon-btn" title="Notifications" onclick="showToast('You have 3 pending leave requests', 'info')">
+                        🔔
+                        <span class="notif-badge">3</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Overview Page -->
+            <div id="page-overview" class="page active">
+                <div class="hero-card">
+                    <div>
+                        <div class="hero-label">Total Employees</div>
+                        <div class="hero-amount" id="totalEmployees">0</div>
+                        <div class="hero-sub">Across all departments</div>
+                    </div>
+                    <div class="hero-actions">
+                        <button class="btn-light" onclick="navigateTo('employees')">Manage Employees</button>
+                        <button class="btn-light" onclick="navigateTo('payroll')">View Payroll</button>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon present">✓</div>
+                        <div>
+                            <div class="stat-label">Present Today</div>
+                            <div class="stat-value" id="presentToday">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon leave">🏖️</div>
+                        <div>
+                            <div class="stat-label">Pending Leave</div>
+                            <div class="stat-value" id="pendingLeave">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon payroll">💰</div>
+                        <div>
+                            <div class="stat-label">Monthly Payroll</div>
+                            <div class="stat-value" id="monthlyPayroll">$0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3>Department Distribution</h3>
+                        <canvas id="deptChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Attendance This Week</h3>
+                        <canvas id="attendanceChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="recent-card">
+                    <div class="card-header">
+                        <h3>Recent Leave Requests</h3>
+                        <button class="link-btn" onclick="navigateTo('leave')">View All</button>
+                    </div>
+                    <div id="recentLeave"></div>
+                </div>
+            </div>
+
+            <!-- Employees Page -->
+            <div id="page-employees" class="page">
+                <div class="toolbar">
+                    <input type="text" class="search-input" id="empSearch" placeholder="Search employees...">
+                    <select class="filter-select" id="empDeptFilter">
+                        <option value="all">All Departments</option>
+                    </select>
+                    <button class="btn-primary btn-inline" onclick="openEmployeeModal()">+ Add Employee</button>
+                </div>
+                <div class="table-card">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Department</th>
+                                <th>Position</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employeesTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Attendance Page -->
+            <div id="page-attendance" class="page">
+                <div class="toolbar">
+                    <input type="date" class="filter-select" id="attDate" style="width:auto">
+                    <button class="btn-primary btn-inline" onclick="markAllPresent()">Mark All Present</button>
+                </div>
+                <div class="table-card">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Department</th>
+                                <th>Check In</th>
+                                <th>Check Out</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendanceTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Leave Requests Page -->
+            <div id="page-leave" class="page">
+                <div class="toolbar">
+                    <button class="btn-primary btn-inline" onclick="openLeaveModal()">+ New Leave Request</button>
+                    <select class="filter-select" id="leaveFilter">
+                        <option value="all">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="approved">Approved</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                </div>
+                <div class="table-card">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Type</th>
+                                <th>From</th>
+                                <th>To</th>
+                                <th>Days</th>
+                                <th>Reason</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaveTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Payroll Page -->
+            <div id="page-payroll" class="page">
+                <div class="toolbar">
+                    <select class="filter-select" id="payrollMonth">
+                        <option value="2026-08">August 2026</option>
+                        <option value="2026-07">July 2026</option>
+                        <option value="2026-06">June 2026</option>
+                    </select>
+                    <button class="btn-primary btn-inline" onclick="generatePayroll()">Generate Payroll</button>
+                </div>
+                <div class="table-card">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Department</th>
+                                <th>Base Salary</th>
+                                <th>Allowances</th>
+                                <th>Deductions</th>
+                                <th>Net Pay</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="payrollTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Profile Page -->
+            <div id="page-profile" class="page">
+                <div class="profile-grid">
+                    <div class="profile-card">
+                        <div class="profile-header">
+                            <div class="profile-avatar" id="profileAvatar">J</div>
+                            <div>
+                                <h3 id="profileName">John Doe</h3>
+                                <p id="profileEmail">john@example.com</p>
+                            </div>
+                        </div>
+                        <div class="profile-info">
+                            <div class="info-row">
+                                <span>Department</span>
+                                <strong id="profileDept">Human Resources</strong>
+                            </div>
+                            <div class="info-row">
+                                <span>Position</span>
+                                <strong id="profilePosition">HR Manager</strong>
+                            </div>
+                            <div class="info-row">
+                                <span>Employee ID</span>
+                                <strong id="profileEmpId">EMP-001</strong>
+                            </div>
+                            <div class="info-row">
+                                <span>Join Date</span>
+                                <strong id="profileJoinDate">Jan 15, 2024</strong>
+                            </div>
+                            <div class="info-row">
+                                <span>Salary</span>
+                                <strong id="profileSalary">$8,500.00</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="profile-card">
+                        <h3>Edit Profile</h3>
+                        <div class="form-group">
+                            <label for="settingsName">Full Name</label>
+                            <input type="text" id="settingsName" value="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="settingsEmail">Email</label>
+                            <input type="email" id="settingsEmail" value="john@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="settingsPhone">Phone</label>
+                            <input type="text" id="settingsPhone" placeholder="+1 555 000 0000">
+                        </div>
+                        <div class="form-group">
+                            <label for="settingsAddress">Address</label>
+                            <input type="text" id="settingsAddress" placeholder="123 Main St, City">
+                        </div>
+                        <button class="btn-primary" onclick="saveProfile()">Save Profile</button>
+                    </div>
+                    <div class="profile-card">
+                        <h3>Security</h3>
+                        <div class="form-group">
+                            <label for="currentPassword">Current Password</label>
+                            <input type="password" id="currentPassword" placeholder="Enter current password">
+                        </div>
+                        <div class="form-group">
+                            <label for="newPassword">New Password</label>
+                            <input type="password" id="newPassword" placeholder="Min 6 characters">
+                        </div>
+                        <button class="btn-primary" onclick="changePassword()">Change Password</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ===== EMPLOYEE MODAL ===== -->
+    <div id="employeeModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="employeeModalTitle">Add Employee</h3>
+                <button class="modal-close" onclick="closeEmployeeModal()">×</button>
+            </div>
+            <form id="employeeForm">
+                <input type="hidden" id="empId">
+                <div class="form-group">
+                    <label for="empName">Full Name</label>
+                    <input type="text" id="empName" required>
+                </div>
+                <div class="form-group">
+                    <label for="empEmail">Email</label>
+                    <input type="email" id="empEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="empDept">Department</label>
+                    <select id="empDept" class="filter-select" style="width:100%">
+                        <option value="Engineering">Engineering</option>
+                        <option value="Marketing">Marketing</option>
+                        <option value="Sales">Sales</option>
+                        <option value="Finance">Finance</option>
+                        <option value="Human Resources">Human Resources</option>
+                        <option value="Operations">Operations</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="empPosition">Position</label>
+                    <input type="text" id="empPosition" required>
+                </div>
+                <div class="form-group">
+                    <label for="empSalary">Base Salary ($)</label>
+                    <input type="number" id="empSalary" min="0" step="100" required>
+                </div>
+                <div class="form-group">
+                    <label for="empPhone">Phone</label>
+                    <input type="text" id="empPhone" placeholder="+1 555 000 0000">
+                </div>
+                <div class="form-group">
+                    <label for="empJoinDate">Join Date</label>
+                    <input type="date" id="empJoinDate" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeEmployeeModal()">Cancel</button>
+                    <button type="submit" class="btn-primary" style="width:auto">Save Employee</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== LEAVE MODAL ===== -->
+    <div id="leaveModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>New Leave Request</h3>
+                <button class="modal-close" onclick="closeLeaveModal()">×</button>
+            </div>
+            <form id="leaveForm">
+                <div class="form-group">
+                    <label for="leaveEmployee">Employee</label>
+                    <select id="leaveEmployee" class="filter-select" style="width:100%"></select>
+                </div>
+                <div class="form-group">
+                    <label for="leaveType">Leave Type</label>
+                    <select id="leaveType" class="filter-select" style="width:100%">
+                        <option value="Annual">Annual Leave</option>
+                        <option value="Sick">Sick Leave</option>
+                        <option value="Personal">Personal Leave</option>
+                        <option value="Maternity">Maternity Leave</option>
+                        <option value="Paternity">Paternity Leave</option>
+                        <option value="Unpaid">Unpaid Leave</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="leaveFrom">From Date</label>
+                    <input type="date" id="leaveFrom" required>
+                </div>
+                <div class="form-group">
+                    <label for="leaveTo">To Date</label>
+                    <input type="date" id="leaveTo" required>
+                </div>
+                <div class="form-group">
+                    <label for="leaveReason">Reason</label>
+                    <textarea id="leaveReason" rows="3" placeholder="Reason for leave" required></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeLeaveModal()">Cancel</button>
+                    <button type="submit" class="btn-primary" style="width:auto">Submit Request</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
